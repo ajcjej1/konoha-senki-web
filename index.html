@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <link rel="icon" href="data:,">
+  <title>火影忍者：木叶战记 · 网页重制版</title>
+  <link rel="stylesheet" href="./styles/main.css?v=7">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="badge">忍</span>
+      <span>火影忍者：木叶战记 · 网页重制版</span>
+    </div>
+    <div class="toolbar">
+      <button type="button" id="btn-sound" aria-pressed="true">声音开</button>
+      <label class="volume-control" title="调整音量">
+        <input type="range" id="volume-slider" min="0" max="100" step="1" value="75">
+        <span id="volume-label">75%</span>
+      </label>
+      <div class="toolbar-playback">
+        <div class="speed-group" role="group" aria-label="演出倍速">
+          <span>倍速</span>
+          <button type="button" class="speed-btn" data-speed="1" aria-pressed="true">1x</button>
+          <button type="button" class="speed-btn" data-speed="2" aria-pressed="false">2x</button>
+          <button type="button" class="speed-btn" data-speed="3" aria-pressed="false">3x</button>
+          <button type="button" class="speed-btn" data-speed="4" aria-pressed="false">4x</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="shell">
+    <section class="handheld-frame">
+      <!-- 240x160 GBA 原生比例高清像素舞台 -->
+      <div class="stage-viewport" id="stage-viewport">
+        <canvas id="game-canvas" width="480" height="320"></canvas>
+        <div id="ui-layer" class="ui-layer"></div>
+        <div id="modal-layer" class="modal-layer" hidden></div>
+      </div>
+
+      <div class="touch-controls" id="touch-controls">
+        <div class="touch-directions" role="group" aria-label="方向键">
+          <button type="button" data-game-key="ArrowUp" aria-label="上">↑</button>
+          <button type="button" data-game-key="ArrowLeft" aria-label="左">←</button>
+          <button type="button" data-game-key="ArrowDown" aria-label="下">↓</button>
+          <button type="button" data-game-key="ArrowRight" aria-label="右">→</button>
+        </div>
+        <div class="touch-actions" role="group" aria-label="操作键">
+          <button type="button" data-game-key="KeyX">取消</button>
+          <button type="button" data-game-key="KeyZ">确定</button>
+        </div>
+      </div>
+
+      <footer class="controls-hint">
+        <span>操作：WSAD / 方向键移动光标 · Z / J / 左键 确定 · X / K / 右键 取消返回 · Q / E 切换页签 · 1~4 切倍速</span>
+      </footer>
+    </section>
+  </main>
+
+  <script type="module" src="./src/main.js?v=3"></script>
+</body>
+</html>

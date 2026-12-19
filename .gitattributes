@@ -1,0 +1,5 @@
+# Preserve the exact bytes of deployed files on all platforms.
+* -text
+*.png binary
+*.webp binary
+*.mp3 binary
